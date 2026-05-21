@@ -194,7 +194,8 @@ void registerTeam(vector<Team>& teams) {
     if (linearSearch(teams, t.id) != -1) {
         cout << "Team ID already exists.\n";
         return;
-    }       // person 1 from 1 till 196 
+    }                         
+    //  person 1 from 1 to 197 
 
     cout << "Enter Team Name: ";
     cin >> t.name;
@@ -229,8 +230,9 @@ void updateScore(vector<Team>& teams) {
     cout << "Score updated successfully.\n";
 
     insertionSort(teams);
+// person 2 from 198 to 233
 
-    cout << "Live ranking updated using Insertion Sort.\n";    // person 2 from 197 till 233 
+    cout << "Live ranking updated using Insertion Sort.\n";
     cout << "Insertion Sort steps: " << insertionSteps << endl;
 }
 
@@ -311,68 +313,6 @@ void searchTeamBinary(vector<Team> teams) {
     }
 }
 
-void recordMatch(vector<Team>& teams) {
-    int winnerId, loserId;
-    cout << "\nEnter winning Team ID: ";
-    cin >> winnerId;
-    
-    int winnerIndex = linearSearch(teams, winnerId);
-    if (winnerIndex == -1) {
-        cout << "Winning team not found.\n";
-        return;
-    }
-
-    cout << "Enter losing Team ID: ";
-    cin >> loserId;
-
-    int loserIndex = linearSearch(teams, loserId);
-    if (loserIndex == -1) {
-        cout << "Losing team not found.\n";
-        return;
-    }
-
-    if (winnerId == loserId) {
-        cout << "A team cannot play against itself.\n";
-        return;
-    }
-
-    teams[winnerIndex].wins++;
-    teams[winnerIndex].points += 2;
-    teams[loserIndex].losses++;
-
-    cout << "Match recorded successfully.\n";
-
-    insertionSort(teams);
-    cout << "Live ranking updated using Insertion Sort.\n";
-}
-
-void teamStatistics(vector<Team> teams) {
-    int id;
-    cout << "\nEnter Team ID for statistics: ";
-    cin >> id;
-
-    int index = linearSearch(teams, id);
-
-    if (index == -1) {
-        cout << "Team not found.\n";
-        return;
-    }
-
-    Team t = teams[index];
-    int totalMatches = t.wins + t.losses;
-    double winRate = (totalMatches == 0) ? 0.0 : ((double)t.wins / totalMatches) * 100.0;
-
-    cout << "\n================ TEAM STATISTICS ================\n";
-    cout << "Team Name: " << t.name << " (ID: " << t.id << ")\n";
-    cout << "Sport: " << t.sport << "\n";
-    cout << "Matches Played: " << totalMatches << "\n";
-    cout << "Wins: " << t.wins << "\n";
-    cout << "Losses: " << t.losses << "\n";
-    cout << "Total Points: " << t.points << "\n";
-    cout << "Win Rate: " << fixed << setprecision(2) << winRate << "%\n";
-    cout << "=================================================\n";
-}
-
 void complexityReport() {
     cout << "\n================ COMPLEXITY REPORT ================\n";
 
@@ -384,8 +324,10 @@ void complexityReport() {
 
     cout << "\n2. Binary Search\n";
     cout << "Best Case: O(1)\n";
+    // person 3 from 234 to 327
+
     cout << "Average Case: O(log n)\n";
-    cout << "Worst Case: O(log n)\n";     // person 3 from 234 till 326
+    cout << "Worst Case: O(log n)\n";
     cout << "Works only on sorted data.\n";
 
     cout << "\n3. Insertion Sort\n";
@@ -439,9 +381,7 @@ int main() {
         cout << "9. Display Top 3 Teams\n";
         cout << "10. Filter Teams by Sport\n";
         cout << "11. Complexity Report\n";
-        cout << "12. Record a Match (Head-to-Head)\n";
-        cout << "13. Team Statistics & Win Percentage\n";
-        cout << "14. Exit\n";
+        cout << "12. Exit\n";
         cout << "Enter choice: ";
         cin >> choice;
 
@@ -502,14 +442,6 @@ int main() {
                 break;
 
             case 12:
-                recordMatch(teams);
-                break;
-
-            case 13:
-                teamStatistics(teams);
-                break;
-
-            case 14:
                 cout << "Exiting project.\n";
                 break;
 
@@ -517,7 +449,8 @@ int main() {
                 cout << "Invalid choice.\n";
         }
 
-    } while (choice != 14);
+    } while (choice != 12);
 
     return 0;
-}           // person 4 from 327 till 451 
+}
+//  person 4 from 328 to 456
